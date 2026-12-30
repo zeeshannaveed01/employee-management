@@ -8,8 +8,13 @@ export default function EmployeeTable({ employees, onEdit, onDelete }) {
         <tbody>
           {employees.map((e) => (
             <tr key={e.id}>
-              <td>{e.name}<small>{e.email}</small></td>
-              <td>{e.department}</td>
+              <td>
+                <div className="person">
+                  <span className={`avatar ${e.department}`}>{e.name[0].toUpperCase()}</span>
+                  <div>{e.name}<small>{e.email}</small></div>
+                </div>
+              </td>
+              <td><span className={`badge ${e.department}`}>{e.department}</span></td>
               <td>{e.position}</td>
               <td>{Number(e.salary).toLocaleString()}</td>
               <td>

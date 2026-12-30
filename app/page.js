@@ -59,7 +59,15 @@ export default function Home() {
 
   return (
     <main>
-      <h1>Employee directory</h1>
+      <header>
+        <h1>Employee directory</h1>
+        <p>Your whole team, in one place.</p>
+      </header>
+      <div className="stats">
+        <div><b>{employees.length}</b>Employees shown</div>
+        <div><b>{new Set(employees.map((e) => e.department)).size}</b>Departments shown</div>
+        <div><b>{employees.reduce((sum, e) => sum + Number(e.salary), 0).toLocaleString()}</b>Total salary shown</div>
+      </div>
       <div className="layout">
         <EmployeeForm key={editing?.id ?? "new"} employee={editing} onSave={save} onCancel={() => setEditing(null)} />
         <section>

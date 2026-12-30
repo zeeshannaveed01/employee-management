@@ -18,3 +18,37 @@ td:last-child { white-space: nowrap; }
 small { display: block; color: #566b72; }
 .error { color: #a52a2a; margin: 0; }
 @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+/* Visual theme */
+body { background: linear-gradient(160deg, #eef0ff, #fdf2f8 55%, #ecfeff) fixed; color: #1e1b4b; }
+header { padding: 32px; border-radius: 20px; color: #fff; background: linear-gradient(120deg, #4338ca, #9333ea, #db2777, #4338ca); background-size: 300% 100%; animation: flow 12s ease infinite; box-shadow: 0 16px 32px #6d28d940; }
+header h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.8rem); }
+header p { margin: 6px 0 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+.stats div, form, .scroll { background: #fff; border-radius: 16px; box-shadow: 0 8px 24px #312e8114; }
+.stats div { padding: 18px 20px; transition: transform .2s; }
+.stats div:hover { transform: translateY(-4px); }
+.stats b { display: block; font-size: 1.8rem; color: #6d28d9; }
+form { border-top-color: #9333ea; animation: rise .5s both; }
+input, select, button { border-radius: 10px; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #a78bfa; outline-offset: 1px; }
+button { background: linear-gradient(120deg, #4f46e5, #c026d3); border-color: transparent; transition: transform .15s; }
+button:hover { transform: translateY(-2px); }
+button.plain { color: #5b21b6; border-color: #c4b5fd; }
+button.danger { color: #be123c; border-color: #fda4af; }
+th { background: #f5f3ff; }
+th, td { border-bottom-color: #ede9fe; }
+tbody tr { animation: rise .4s both; }
+tbody tr:hover { background: #faf5ff; }
+.person { display: flex; gap: 10px; align-items: center; }
+.avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-weight: 700; }
+.badge { padding: 4px 10px; border-radius: 99px; font-size: .85rem; }
+.Engineering { background: #dbeafe; color: #1e40af; }
+.Finance { background: #dcfce7; color: #166534; }
+.HR { background: #fce7f3; color: #9d174d; }
+.Marketing { background: #ffedd5; color: #9a3412; }
+.Operations { background: #ede9fe; color: #5b21b6; }
+.Sales { background: #cffafe; color: #155e75; }
+@keyframes flow { 50% { background-position: 100% 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
